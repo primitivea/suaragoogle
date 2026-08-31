@@ -1,0 +1,55 @@
+# .readthedocs.yml
+# Konfigurasi build dokumentasi Read the Docs
+# Proyek: Suara Google Indonesia (suaragoogle.readthedocs.io)
+
+version: 2
+
+# ---------- Build environment ----------
+build:
+  os: ubuntu-22.04
+  tools:
+    python: "3.11"
+  jobs:
+    pre_create_environment:
+      - echo "::notice file=README.md::Membangun dokumentasi Suara Google Indonesia"
+    pre_build:
+      - echo "== Memulai build Sphinx =="
+    post_build:
+      - echo "== Build selesai =="
+
+# ---------- Python environment ----------
+python:
+  install:
+    - requirements: requirements.txt
+
+# ---------- Sphinx configuration ----------
+sphinx:
+  configuration: conf.py
+  fail_on_warning: false
+  builder: html
+
+# ---------- Format output tambahan ----------
+formats:
+  - htmlzip
+  - pdf
+  - epub
+
+# ---------- Pencarian di Read the Docs ----------
+search:
+  ranking:
+    suara-google.html: 8
+    tentang-suara-google.html: 7
+    cara-download-suara-google-translate.html: 9
+    cara-sound-of-text-indonesia-dan-aplikasinya.html: 9
+    cara-buat-sound-of-text-doraemon.html: 8
+    cara-buat-nada-dering-wa-sendiri-tanpa-install-aplikasi.html: 8
+    cara-buat-notifikasi-wa-menyebut-nama-pengirim.html: 7
+    cara-terbaru-menggunakan-sound-of-text-wa-update-2022.html: 7
+  ignore:
+    - README.md
+
+# ---------- Notifikasi build ----------
+# Aktifkan bila repository memiliki webhook email
+# notifications:
+#   email:
+#     - admin@example.com
