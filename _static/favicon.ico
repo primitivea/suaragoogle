@@ -1,0 +1,3 @@
+# Favicon placeholder untuk Suara Google Indonesia
+# File ini hanya agar html_favicon di conf.py tidak 404.
+# Ganti dengan ikon .ico/.png asli (32x32 atau 64x64) untuk produksi.
